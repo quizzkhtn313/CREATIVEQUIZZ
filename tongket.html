@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài Tập Soạn</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+/* ===== NỀN CHUYỂN ĐỘNG ===== */
+body {
+  background: linear-gradient(-45deg, #60a5fa, #a5b4fc, #93c5fd, #dbeafe);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* ===== CONTAINER FADE IN ===== */
+.container-box {
+  background: rgba(255,255,255,0.6);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  padding: 40px;
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TIÊU ĐỀ NHẤP NHÁY NHẸ ===== */
+h1 {
+  text-shadow: 0 0 10px rgba(37,99,235,0.5);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px #3b82f6; }
+  to { text-shadow: 0 0 20px #1e40af; }
+}
+
+/* ===== BUTTON SIÊU HIỆU ỨNG ===== */
+.chapter-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Hover nâng + glow */
+.chapter-btn:hover {
+  transform: translateY(-8px) scale(1.07);
+  box-shadow: 0 20px 30px rgba(0,0,0,0.25);
+}
+
+/* Glow chạy quanh */
+.chapter-btn::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #60a5fa, #2563eb, #1e3a8a, #60a5fa);
+  background-size: 300%;
+  border-radius: 16px;
+  z-index: 0;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.chapter-btn:hover::before {
+  opacity: 1;
+  animation: borderRun 3s linear infinite;
+}
+
+@keyframes borderRun {
+  0% {background-position: 0%;}
+  100% {background-position: 300%;}
+}
+
+/* Nội dung button nằm trên */
+.chapter-btn span {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===== HIỆU ỨNG CLICK (RIPPLE) ===== */
+.chapter-btn::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255,255,255,0.6);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.chapter-btn:active::after {
+  width: 250px;
+  height: 250px;
+  transition: 0.4s;
+}
+
+/* ===== STAGGER ANIMATION (HIỆN TỪNG NÚT) ===== */
+.chapter-btn {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: showUp 0.6s forwards;
+}
+
+.chapter-btn:nth-child(1) { animation-delay: 0.1s; }
+.chapter-btn:nth-child(2) { animation-delay: 0.2s; }
+.chapter-btn:nth-child(3) { animation-delay: 0.3s; }
+.chapter-btn:nth-child(4) { animation-delay: 0.4s; }
+.chapter-btn:nth-child(5) { animation-delay: 0.5s; }
+.chapter-btn:nth-child(6) { animation-delay: 0.6s; }
+.chapter-btn:nth-child(7) { animation-delay: 0.7s; }
+.chapter-btn:nth-child(8) { animation-delay: 0.8s; }
+
+@keyframes showUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== TEXT FOOTER ===== */
+.footer-text {
+  opacity: 0;
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 1s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 0.8; }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center">
+
+<div class="container-box max-w-2xl w-full mx-auto">
+
+  <h1 class="text-3xl font-bold text-center text-blue-700 mb-12">
+    📘 BÀI TẬP SOẠN
+  </h1>
+
+  <div class="grid grid-cols-2 gap-5">
+
+    <a href="soan1.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 1</span>
+    </a>
+
+    <a href="soan2.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 2</span>
+    </a>
+
+    <a href="soan3.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 3</span>
+    </a>
+
+    <a href="soan4.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 4</span>
+    </a>
+
+    <a href="soan5.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 5</span>
+    </a>
+
+    <a href="soan6.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 6</span>
+    </a>
+
+    <a href="soan7.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 7</span>
+    </a>
+
+    <a href="soan8.html" class="chapter-btn bg-blue-600 text-white py-6 px-8 rounded-2xl text-lg text-center block">
+      <span>Chương 8</span>
+    </a>
+
+  </div>
+
+  <p class="footer-text text-center mt-10 text-sm">
+    Nhấn vào nút chương để xem bài tập • Giao diện nâng cấp animation 🚀
+  </p>
+
+</div>
+
+</body>
+</html>
